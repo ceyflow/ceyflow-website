@@ -1,4 +1,4 @@
-// Optional sample data for the /showcase product demo ("Lakview Traders").
+// Optional sample data for the /showcase product demo ("Ceyflow Org").
 // Everything here is fictional: the names, phone numbers, addresses and
 // tracking numbers do not belong to real people or a real courier. The demo
 // still opens blank; this is only loaded when someone clicks "Load sample data".

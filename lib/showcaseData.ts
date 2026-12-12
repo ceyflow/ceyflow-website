@@ -1,5 +1,5 @@
 // In-memory, fictional data for the /showcase product demo — a stand-in "small
-// retail business" (Lakview Traders) used to show prospects what Ceyflow's
+// retail business" (Ceyflow Org) used to show prospects what Ceyflow's
 // order + delivery + SMS system looks like in real use. Nothing here is real:
 // no real business, customer, courier or SMS provider is named or modeled.
 // State lives only in this module (resets on every full page load) — there is
@@ -94,7 +94,7 @@ export type ShowcaseComplaint = {
 };
 
 export const COURIER_NAME = "Zipline Express";
-export const BUSINESS_NAME = "Lakview Traders";
+export const BUSINESS_NAME = "Ceyflow Org";
 
 export type BatchStage = 0 | 1 | 2 | 3;
 
@@ -356,7 +356,7 @@ export function smsTemplateFor(order: ShowcaseOrder, stage: OrderStage): string 
     return `Hi ${order.customerName.split(" ")[0]}, your ${BUSINESS_NAME} order ${order.orderNumber} is now processing! We'll text you again once it's out for delivery.`;
   }
   if (stage === 3) {
-    return `Hi ${order.customerName.split(" ")[0]}, your ${BUSINESS_NAME} order ${order.orderNumber} has been picked up by ${COURIER_NAME}! Track it live: lakview.demo/track/${order.orderNumber}`;
+    return `Hi ${order.customerName.split(" ")[0]}, your ${BUSINESS_NAME} order ${order.orderNumber} has been picked up by ${COURIER_NAME}! Track it live: ceyflow.demo/track/${order.orderNumber}`;
   }
   return "";
 }
