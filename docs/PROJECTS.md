@@ -10,7 +10,7 @@ tokens here** (this repo is public).
 | GitHub repo (in the `ceyflow` org) | `<client>-<product>` | `audrey-care-ops` |
 | Supabase project (in "ceyflow's Org") | `<Client> Project` (add the product if a client has more than one database) | `Audrey Care Project` |
 | Domain | the client's own, registered in the client's name | `audreyops.online` |
-| Template repo (not built yet) | `ceyflow-core` | |
+| Base system (template) | `ceyflow-core` (private) | |
 
 `<product>` is `ops` (internal operations app), `shop` (online shop) or `site` (brochure site).
 
@@ -40,7 +40,20 @@ quota". Fix before then: find the exceeded limit under Organization → Usage, t
   or GitHub Pages. Send the contact form to the `inquiries` table in `ceyflow-internal` and add the client's name
   in the message, so one project covers many small sites.
 
+## Supabase plan (agreed)
+
+- **ceyflow's Org** (Pro once upgraded): Audrey Care only. Pro is about $25 a month and includes one project;
+  each extra project is about $10 a month.
+- **Ceyflow Free 1** (free): the Ceyflow Company project (this website's database).
+- **Each new client**: the client creates their own free Supabase organization and invites Ceyflow with the
+  **Developer** role, so it does not use up Ceyflow's two free projects (the limit is per person, across all
+  organizations where you are Owner or Admin).
+- The base system needs no Supabase project of its own: it has a built-in demo mode.
+
 ## Adding a new client: checklist
+
+Full step by step: `README.md` in the `ceyflow-core` repo.
+
 
 1. Create the repo `<client>-<product>` in the `ceyflow` org (private for anything with client data).
 2. Decide if it needs its own database. If yes: new Supabase project `<client>-<product>-prod`, run its `schema.sql`, create the staff login.
@@ -53,4 +66,3 @@ quota". Fix before then: find the exceeded limit under Organization → Usage, t
 
 - Upgrade "ceyflow's Org" to Supabase Pro: backups, no pausing, leaked-password protection, room for more projects.
 - Make the audrey repos private and move their hosting to Cloudflare Pages.
-- Extract `ceyflow-core`, a template repo with the shared admin, orders, SMS and tracking modules.
