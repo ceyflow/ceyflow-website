@@ -71,6 +71,7 @@ To refresh it after changing ceyflow-core:
 ./scripts/update-showcase.sh ../ceyflow-core
 ```
 
-If this site is served from a sub-path (e.g. `<org>.github.io/ceyflow-website`), run it with
-`SITE_BASE=/ceyflow-website` so the demo's links match. The customer tracking page at
+The live site is at `ceyflow.github.io/ceyflow-website`, so run it as
+`SITE_BASE=/ceyflow-website ./scripts/update-showcase.sh ../ceyflow-core` so the demo's links match
+(use `SITE_BASE=` with nothing after it once the site moves to its own domain). The customer tracking page at
 `/showcase/track` is still part of this repo.

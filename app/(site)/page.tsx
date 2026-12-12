@@ -5,6 +5,7 @@ import { HeroBoard } from "../../components/site/HeroBoard";
 import { TrackTicket } from "../../components/site/TrackTicket";
 import { PhotoBand } from "../../components/site/Photo";
 import { DEMO_URL } from "@/lib/demoLink";
+import { Reveal } from "@/components/Reveal";
 
 const steps = [
   { t: "Free discovery call", d: "We map how your orders, deliveries and production run today." },
@@ -45,7 +46,7 @@ export default function Home() {
       </section>
 
       {/* What it replaces: one row per system, the problem first */}
-      <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         <div className="max-w-2xl">
           <h2 className="headline text-4xl md:text-5xl">Four jobs that should stop living in notebooks</h2>
           <p className="mt-4 text-lg text-slate-600">
@@ -69,12 +70,12 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
       <PhotoBand slot="home" className="pb-16 md:pb-24" />
 
       {/* The customer's side */}
-      <section className="border-y border-line bg-mist">
+      <Reveal as="section" className="border-y border-line bg-mist">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-12 md:gap-12 md:py-24">
           <div className="md:col-span-5">
             <h2 className="headline text-4xl md:text-5xl">Your customers stop calling to ask where it is</h2>
@@ -87,10 +88,10 @@ export default function Home() {
             <TrackTicket />
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Process: a real sequence, so the steps are numbered */}
-      <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <Reveal as="section" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         <h2 className="headline max-w-xl text-4xl md:text-5xl">From first call to go-live</h2>
         <ol className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-4">
           {steps.map((s, i) => (
@@ -101,10 +102,10 @@ export default function Home() {
             </li>
           ))}
         </ol>
-      </section>
+      </Reveal>
 
       {/* Closing call to action */}
-      <section className="border-t border-line bg-mist">
+      <Reveal as="section" className="border-t border-line bg-mist">
         <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
           <h2 className="display max-w-2xl text-5xl md:text-6xl">Ready to stop chasing orders?</h2>
           <p className="mt-5 max-w-xl text-lg text-slate-600">
@@ -115,7 +116,7 @@ export default function Home() {
             <a href={DEMO_URL} className="cta-quiet">See the live demo</a>
           </div>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

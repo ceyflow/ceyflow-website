@@ -23,13 +23,13 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
           <p className="truncate text-sm font-medium text-slate-700">Demo Account</p>
           <p className="truncate text-xs text-slate-500">Nothing here is saved or shared</p>
           <div className="mt-3">
-            <a href="/" className="text-xs font-medium text-slate-500 hover:text-slate-800">← Exit demo</a>
+            <Link href="/" className="text-xs font-medium text-slate-500 hover:text-slate-800">← Exit demo</Link>
           </div>
         </div>
       </aside>
       <header className="no-print flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden">
         <Link href="/demo"><Logo /></Link>
-        <a href="/" className="text-xs font-medium text-slate-500">← Exit demo</a>
+        <Link href="/" className="text-xs font-medium text-slate-500">← Exit demo</Link>
       </header>
       <main className="flex-1 p-4 pb-24 md:p-8 md:pb-8">
         <div className="no-print mb-6 flex items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-4 py-2.5 text-sm text-brand-800">
@@ -42,7 +42,7 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
         base="/demo"
         footer={
           <div className="px-1">
-            <a href="/" className="text-sm font-medium text-slate-500">← Exit demo</a>
+            <Link href="/" className="text-sm font-medium text-slate-500">← Exit demo</Link>
           </div>
         }
       />
