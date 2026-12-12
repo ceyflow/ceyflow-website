@@ -8,6 +8,7 @@ import { isOverdue } from "../../../lib/format";
 import { Logo } from "../../../components/Logo";
 import { ADMIN_NAV } from "../../../lib/adminNav";
 import { MobileTabBar } from "../../../components/admin/MobileTabBar";
+import { DEMO_URL } from "@/lib/demoLink";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { session, loading } = useSession();
@@ -57,7 +58,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <p className="truncate text-xs text-slate-500">{session.user.email}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
             <Link href="/" className="text-xs font-medium text-slate-500 hover:text-slate-800">View site</Link>
-            <Link href="/showcase" target="_blank" rel="noreferrer" className="text-xs font-medium text-slate-500 hover:text-slate-800">Product demo ↗</Link>
+            <a href={DEMO_URL} target="_blank" rel="noreferrer" className="text-xs font-medium text-slate-500 hover:text-slate-800">Product demo ↗</a>
             <button onClick={handleSignOut} className="ml-auto text-xs font-medium text-red-600 hover:text-red-700">Sign out</button>
           </div>
         </div>
@@ -74,7 +75,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center justify-between gap-2 px-1">
             <div className="flex gap-3">
               <Link href="/" className="text-sm font-medium text-slate-500">View site</Link>
-              <Link href="/showcase" target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-500">Demo ↗</Link>
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-500">Demo ↗</a>
             </div>
             <button onClick={handleSignOut} className="text-sm font-medium text-red-600">Sign out</button>
           </div>

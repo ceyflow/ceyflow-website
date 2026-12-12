@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./Logo";
+import { DEMO_URL } from "@/lib/demoLink";
 
 const links = [
   { href: "/systems", label: "Systems" },
@@ -23,7 +24,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-4">
-          <Link href="/showcase#sample" className="hidden text-[15px] font-semibold text-brand-700 hover:underline md:inline">Live demo</Link>
+          <a href={DEMO_URL} className="hidden text-[15px] font-semibold text-brand-700 hover:underline md:inline">Live demo</a>
           <Link href="/admin" className="hidden text-[15px] font-medium text-slate-500 hover:text-ink md:inline">Login</Link>
           <Link href="/contact" onClick={close} className="cta cta-sm">Book a free call</Link>
           <button
@@ -46,7 +47,7 @@ export function SiteHeader() {
             {links.map((l) => (
               <li key={l.href}><Link href={l.href} onClick={close} className="block py-3.5">{l.label}</Link></li>
             ))}
-            <li><Link href="/showcase#sample" onClick={close} className="block py-3.5 text-brand-700">Live demo</Link></li>
+            <li><a href={DEMO_URL} onClick={close} className="block py-3.5 text-brand-700">Live demo</a></li>
             <li><Link href="/admin" onClick={close} className="block py-3.5 font-medium text-slate-500">Login</Link></li>
           </ul>
         </nav>

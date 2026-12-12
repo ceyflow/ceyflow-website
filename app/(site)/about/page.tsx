@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PhotoBand } from "../../../components/site/Photo";
+import { DEMO_URL } from "@/lib/demoLink";
 
 export const metadata = { title: "About us" };
 
@@ -55,7 +56,7 @@ export default function About() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/contact" className="cta">Contact us</Link>
-            <Link href="/showcase#sample" className="cta-quiet">See the live demo</Link>
+            <a href={DEMO_URL} className="cta-quiet">See the live demo</a>
           </div>
         </div>
       </section>

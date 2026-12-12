@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { useSettings } from "../lib/publicData";
+import { DEMO_URL } from "@/lib/demoLink";
 
 export function SiteFooter() {
   const s = useSettings();
@@ -18,7 +19,7 @@ export function SiteFooter() {
             <li><Link href="/systems" className="hover:text-white">Systems</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
             <li><Link href="/about" className="hover:text-white">About us</Link></li>
-            <li><Link href="/showcase#sample" className="hover:text-white">Live demo</Link></li>
+            <li><a href={DEMO_URL} className="hover:text-white">Live demo</a></li>
           </ul>
         </nav>
         <div className="text-[15px] md:col-span-3">

@@ -4,6 +4,7 @@ import { usePackages } from "../../lib/publicData";
 import { HeroBoard } from "../../components/site/HeroBoard";
 import { TrackTicket } from "../../components/site/TrackTicket";
 import { PhotoBand } from "../../components/site/Photo";
+import { DEMO_URL } from "@/lib/demoLink";
 
 const steps = [
   { t: "Free discovery call", d: "We map how your orders, deliveries and production run today." },
@@ -29,7 +30,7 @@ export default function Home() {
               branding and your own stages.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/showcase#sample" className="cta">See the live demo</Link>
+              <a href={DEMO_URL} className="cta">See the live demo</a>
               <Link href="/contact" className="cta-quiet">Book a free call</Link>
             </div>
             <p className="mt-8 max-w-md text-[15px] text-slate-500">
@@ -111,7 +112,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="cta">Book a free call</Link>
-            <Link href="/showcase#sample" className="cta-quiet">See the live demo</Link>
+            <a href={DEMO_URL} className="cta-quiet">See the live demo</a>
           </div>
         </div>
       </section>

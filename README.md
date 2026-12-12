@@ -60,3 +60,17 @@ variables → Actions): `NEXT_PUBLIC_SUPABASE_URL` and
   `supabase/schema.sql`, not just by hiding the UI
 - `components/admin/DocumentForm.tsx` / `DocumentView.tsx` — the quotation/invoice
   editor and the printable view (also used for invoices' payment tracking)
+
+## Product demo (/showcase)
+
+The live demo is the real Ceyflow base system (the private `ceyflow-core` repo) running on sample
+data in the browser. Only its built files are copied into `public/showcase`; the source stays private.
+To refresh it after changing ceyflow-core:
+
+```bash
+./scripts/update-showcase.sh ../ceyflow-core
+```
+
+If this site is served from a sub-path (e.g. `<org>.github.io/ceyflow-website`), run it with
+`SITE_BASE=/ceyflow-website` so the demo's links match. The customer tracking page at
+`/showcase/track` is still part of this repo.
