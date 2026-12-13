@@ -46,10 +46,10 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-500 ${
-        scrolled || open ? "border-b border-white/10 bg-night/80 backdrop-blur-xl" : "border-b border-transparent bg-transparent"
+        scrolled || open ? "border-b border-line bg-white/80 shadow-[0_8px_30px_-20px_rgb(15_29_61/0.25)] backdrop-blur-xl" : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div ref={bar} className="scroll-bar absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-teal via-sky to-electric" style={{ transform: "scaleX(0)" }} />
+      <div ref={bar} className="scroll-bar absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-sky to-primary" style={{ transform: "scaleX(0)" }} />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Link href="/" className="rounded-lg transition-opacity hover:opacity-90"><BrandLogo /></Link>
 
@@ -60,7 +60,7 @@ export function SiteHeader() {
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
               className={`relative rounded-full px-4 py-2 transition-colors duration-300 ${
-                isActive(l.href) ? "bg-white/10 text-white" : "text-mist hover:bg-white/5 hover:text-white"
+                isActive(l.href) ? "bg-white text-primary shadow-sm" : "text-navy/75 hover:bg-white/70 hover:text-navy"
               }`}
             >
               {l.label}
@@ -69,17 +69,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/admin" className="hidden rounded-full px-3 py-2 text-sm font-medium text-mist/80 transition-colors hover:text-white sm:inline-flex">
+          <Link href="/admin" className="hidden rounded-full px-3 py-2 text-sm font-medium text-navy/70 transition-colors hover:text-navy sm:inline-flex">
             Staff login
           </Link>
-          <Link href="/contact" className="btn-glow !px-5 !py-2.5 !text-sm">Free demo</Link>
+          <Link href="/contact" className="btn-blue !px-5 !py-2.5 !text-sm">Free demo</Link>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy md:hidden"
           >
             <span className={`absolute h-0.5 w-4 rounded bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1.5"}`} />
             <span className={`absolute h-0.5 w-4 rounded bg-current transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
@@ -100,7 +100,7 @@ export function SiteHeader() {
                 key={l.href}
                 href={l.href}
                 className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-semibold transition-all duration-500 ${
-                  isActive(l.href) ? "bg-white/10 text-white" : "text-mist hover:bg-white/5 hover:text-white"
+                  isActive(l.href) ? "bg-ice text-primary" : "text-navy hover:bg-cloud"
                 } ${open ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}`}
                 style={{ transitionDelay: open ? `${80 + i * 50}ms` : "0ms" }}
               >
@@ -109,8 +109,8 @@ export function SiteHeader() {
               </Link>
             ))}
             <div className="flex gap-2 pt-3">
-              <Link href="/contact" className="btn-glow flex-1">Book a free demo</Link>
-              <Link href="/admin" className="btn-ghost">Staff login</Link>
+              <Link href="/contact" className="btn-blue flex-1">Book a free demo call</Link>
+              <Link href="/admin" className="btn-light">Staff login</Link>
             </div>
           </div>
         </nav>

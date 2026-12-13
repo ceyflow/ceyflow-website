@@ -8,7 +8,7 @@ export function WhatsAppButton() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener"
-      className="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-[#25d366] py-3 pr-3 pl-3 text-[#06301a] shadow-xl shadow-black/30 transition-all duration-300 hover:pr-5 md:right-6 md:bottom-6"
+      className="group fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-[#25d366] py-3 pr-3 pl-3 text-[#06301a] shadow-xl shadow-[#25d366]/30 transition-all duration-300 hover:pr-5 md:right-6 md:bottom-6"
       aria-label="Chat with Ceyflow on WhatsApp"
     >
       <span className="ping-soft absolute inset-0 -z-10 rounded-full bg-[#25d366]/50" />
