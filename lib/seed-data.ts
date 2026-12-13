@@ -2,11 +2,11 @@
 
 export const SEED_SETTINGS: Record<string, string> = {
   company_name: "Ceyflow",
-  company_tagline: "Business operations systems for growing Sri Lankan brands",
+  company_tagline: "Simple operations systems for Sri Lankan product businesses",
   company_email: "hello.ceyflow@gmail.com",
   company_phone: "+94 77 683 6012",
   company_whatsapp: "94776836012",
-  company_address: "Colombo, Sri Lanka",
+  company_address: "Welipillewa, Homagama, Sri Lanka",
   bank_details: "Bank: [Your bank]\nAccount name: Ceyflow\nAccount no: [0000 0000 0000]\nBranch: [Branch]",
   currency: "LKR",
   invoice_prefix: "INV-",

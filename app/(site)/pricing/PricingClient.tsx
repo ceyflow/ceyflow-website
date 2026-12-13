@@ -3,6 +3,8 @@ import Link from "next/link";
 import { usePackages, useBundles, useSettings } from "../../../lib/publicData";
 import { shortMoney } from "../../../lib/format";
 import { Reveal } from "../../../components/Reveal";
+import { PageHero } from "../../../components/PageHero";
+import { Icon } from "../../../components/Icon";
 
 function quoteHref(interest: string) {
   return `/contact?interest=${encodeURIComponent(interest)}`;
@@ -12,24 +14,24 @@ function BundlePrice({ setup, monthly, cur, interest }: { setup: number | null; 
   if (setup === null || monthly === null) {
     return (
       <div className="mt-6">
-        <Link href={quoteHref(interest)} className="text-xl font-bold text-brand-700 hover:underline">Get a quotation →</Link>
-        <p className="mt-1 text-sm text-slate-500">Setup + monthly fee, tailored to your business</p>
+        <Link href={quoteHref(interest)} className="group inline-flex items-center gap-2 font-brand text-2xl font-bold text-white transition-colors hover:text-teal">Get a quotation <Icon name="arrow" className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link>
+        <p className="mt-1 text-sm text-mist">Setup + monthly fee, tailored to your business</p>
       </div>
     );
   }
   return (
     <div className="mt-6 space-y-1">
-      <p className="text-3xl font-extrabold tracking-tight">
-        {shortMoney(monthly, cur)}<span className="text-base font-medium text-slate-500"> / month</span>
+      <p className="font-brand text-3xl font-extrabold tracking-tight text-white">
+        {shortMoney(monthly, cur)}<span className="text-base font-medium text-mist"> / month</span>
       </p>
-      <p className="text-sm text-slate-500">Setup: {shortMoney(setup, cur)}</p>
+      <p className="text-sm text-mist">Setup: {shortMoney(setup, cur)}</p>
     </div>
   );
 }
 
 function TablePrice({ setup, monthly, cur, interest }: { setup: number | null; monthly: number | null; cur: string; interest: string }) {
   if (setup === null || monthly === null) {
-    return <Link href={quoteHref(interest)} className="font-medium text-brand-700 hover:underline">Get a quotation</Link>;
+    return <Link href={quoteHref(interest)} className="font-medium text-teal hover:underline">Get a quotation</Link>;
   }
   return <span>{shortMoney(setup, cur)} setup · {shortMoney(monthly, cur)}/mo</span>;
 }
@@ -41,61 +43,50 @@ export function PricingClient() {
   const bundles = useBundles();
   return (
     <>
-      <section className="bg-gradient-to-b from-brand-50 to-white">
-        <Reveal className="mx-auto max-w-6xl px-4 py-16 text-center">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight">Simple packages, one monthly fee</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
-            Each system has a one-time setup fee and a monthly subscription that covers hosting, support and small
-            changes. Bundles save you money when you need more than one.
-          </p>
-        </Reveal>
-      </section>
+      <PageHero title="Simple packages, one monthly fee" center>
+        <p>
+          A one-time setup fee, then a monthly fee that covers hosting, support and small changes. No surprise bills.
+          Every price is confirmed after your free demo call.
+        </p>
+      </PageHero>
 
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-5">
+        <div className="grid gap-5 md:grid-cols-3">
           {bundles.map((b, i) => (
             <Reveal key={b.id} delay={i * 90}>
-              <div className={`card hover-lift relative flex h-full flex-col p-7 ${b.highlight ? "border-brand-600 ring-2 ring-brand-600" : ""}`}>
+              <div className={`card spotlight relative flex h-full flex-col p-7 ${b.highlight ? "!border-teal/50 bg-gradient-to-b from-teal/[0.09] to-transparent shadow-2xl shadow-teal/10" : ""}`}>
                 {b.highlight ? (
-                  <span className="absolute -top-3 left-7 rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white">Most popular</span>
+                  <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-teal to-sky px-3 py-1 text-xs font-bold text-night">Most popular</span>
                 ) : null}
-                <h2 className="font-display text-xl font-bold">{b.name}</h2>
-                <p className="mt-1 text-sm font-medium text-brand-700">{b.includes}</p>
-                <p className="mt-3 text-sm text-slate-600">{b.description}</p>
+                <h2 className="font-brand text-2xl font-bold text-white">{b.name}</h2>
+                <p className="mt-1 text-sm font-semibold text-teal">{b.includes}</p>
+                <p className="mt-3 text-mist">{b.description}</p>
                 <BundlePrice setup={b.setup_fee} monthly={b.monthly_fee} cur={cur} interest={`${b.name} bundle`} />
-                <Link
-                  href={quoteHref(`${b.name} bundle`)}
-                  className={`mt-7 ${b.highlight ? "btn-primary" : "btn-secondary"} py-2.5`}
-                >
-                  Choose {b.name}
-                </Link>
+                <div className="mt-auto pt-7">
+                  <Link href={quoteHref(`${b.name} bundle`)} className={`${b.highlight ? "btn-glow" : "btn-ghost"} w-full`}>
+                    Choose {b.name}
+                  </Link>
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <Reveal as="section" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-2xl font-bold">Individual systems</h2>
-        <div className="card mt-6 overflow-x-auto">
-          <table className="table">
-            <thead>
-              <tr><th>System</th><th>Best for</th><th>Pricing</th><th></th></tr>
-            </thead>
-            <tbody>
-              {packages.map((p) => (
-                <tr key={p.id} className="transition hover:bg-brand-50/40">
-                  <td className="font-semibold"><Link href={`/systems#${p.slug}`} className="hover:text-brand-700">{p.name}</Link></td>
-                  <td className="text-slate-600">{p.best_for}</td>
-                  <td className="whitespace-nowrap"><TablePrice setup={p.setup_fee} monthly={p.monthly_fee} cur={cur} interest={p.name} /></td>
-                  <td className="text-right"><Link href={quoteHref(p.name)} className="btn-secondary btn-sm">Select</Link></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <Reveal as="section" className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="font-brand text-2xl font-bold text-white md:text-3xl">Or pick single systems</h2>
+        <div className="mt-6 space-y-3">
+          {packages.map((p) => (
+            <div key={p.id} className="card spotlight flex flex-col gap-3 p-5 md:flex-row md:items-center md:gap-6">
+              <Link href={`/systems#${p.slug}`} className="font-brand text-lg font-bold text-white transition-colors hover:text-teal md:w-56">{p.name}</Link>
+              <p className="flex-1 text-mist">{p.best_for}</p>
+              <p className="whitespace-nowrap text-sm text-white"><TablePrice setup={p.setup_fee} monthly={p.monthly_fee} cur={cur} interest={p.name} /></p>
+              <Link href={quoteHref(p.name)} className="btn-ghost !px-4 !py-2 !text-sm">Select</Link>
+            </div>
+          ))}
         </div>
-        <p className="mt-4 text-sm text-slate-500">
-          SMS credits are billed by your SMS gateway. Custom work outside a package is quoted per job.
+        <p className="mt-5 text-sm text-mist/80">
+          SMS credits are paid directly to your SMS provider. Extra custom work is quoted separately.
         </p>
       </Reveal>
     </>

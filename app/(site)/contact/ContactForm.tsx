@@ -24,14 +24,21 @@ export function ContactForm({ interest, message = "", options }: { interest: str
 
   if (ok) {
     return (
-      <div className="card p-8 text-center">
-        <p className="font-display text-2xl font-bold">Thank you!</p>
-        <p className="mt-2 text-slate-600">We have your message and will get back to you within one working day.</p>
+      <div className="card toast-in p-10 text-center" role="status">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-teal to-sky text-night">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </span>
+        <p className="mt-5 font-brand text-2xl font-bold text-white">Thank you!</p>
+        <p className="mt-2 text-mist">We have your message and will contact you soon to set up your free demo call.</p>
       </div>
     );
   }
   return (
-    <form onSubmit={handleSubmit} className="card space-y-4 p-6 md:p-8">
+    <form onSubmit={handleSubmit} className="card space-y-5 p-6 shadow-2xl shadow-black/30 md:p-8">
+      <div>
+        <p className="font-brand text-xl font-bold text-white">Send us a message</p>
+        <p className="mt-1 text-sm text-mist">Only your name is required. We reply every day, so you will hear from us soon.</p>
+      </div>
       <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label className="label" htmlFor="name">Your name *</label><input id="name" name="name" className="input" required /></div>
@@ -40,7 +47,7 @@ export function ContactForm({ interest, message = "", options }: { interest: str
         <div><label className="label" htmlFor="phone">Phone / WhatsApp</label><input id="phone" name="phone" className="input" /></div>
       </div>
       <div>
-        <label className="label" htmlFor="interest">I'm interested in</label>
+        <label className="label" htmlFor="interest">What are you interested in?</label>
         <select id="interest" name="interest" className="input" defaultValue={interest}>
           <option value="">Not sure yet</option>
           {options.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -50,8 +57,8 @@ export function ContactForm({ interest, message = "", options }: { interest: str
         <label className="label" htmlFor="message">Tell us about your business</label>
         <textarea id="message" name="message" rows={5} className="input" defaultValue={message} placeholder="What do you sell, how do orders come in, and what's slowing you down?" />
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <button className="btn-primary w-full py-3 text-base" disabled={pending}>{pending ? "Sending..." : "Send message"}</button>
+      {error && <p className="text-sm text-rose-300" role="alert">{error}</p>}
+      <button className="btn-glow w-full disabled:opacity-60" disabled={pending}>{pending ? "Sending..." : "Send message"}</button>
     </form>
   );
 }

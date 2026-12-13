@@ -1,204 +1,210 @@
 "use client";
 import Link from "next/link";
 import { usePackages } from "../../lib/publicData";
-import { SystemIcon } from "../../components/SystemIcon";
-import { ScrollHero } from "../../components/ScrollHero";
-import { PhoneMockup, PhoneScreenSms, PhoneScreenTracking } from "../../components/PhoneMockup";
+import { COMPANY, WHATSAPP_URL } from "../../lib/company";
 import { Reveal } from "../../components/Reveal";
+import { LiveBoard } from "../../components/LiveBoard";
+import { BeforeAfter } from "../../components/BeforeAfter";
+import { Spotlight } from "../../components/Spotlight";
+import { Icon } from "../../components/Icon";
 
-const tryChips = [
-  ["Orders board", "Order Management"],
-  ["Courier tracking", "Delivery Tracking"],
-  ["SMS reminders", "SMS Automation"],
-  ["Production planner", "Inventory and Production"],
-  ["Full setup", "Full Operations bundle"],
+const parts = [
+  { icon: "orders", t: "Orders", d: "Every order from WhatsApp, Facebook or a call goes on one board. Move it from new, to packed, to delivered.", wide: true },
+  { icon: "customers", t: "Customers", d: "Names, numbers, addresses and every past order, found in seconds." },
+  { icon: "suppliers", t: "Suppliers", d: "Who you buy from, what you bought and what you still owe." },
+  { icon: "complaints", t: "Complaints", d: "Log a problem, give it to someone, and see it through to solved." },
+  { icon: "staff", t: "Staff", d: "Each person gets their own login and only sees what they need." },
 ];
 
-const industries = [
-  "COD e-commerce",
-  "Cosmetics & personal care",
-  "Food & beverage",
-  "Fashion & retail",
-  "Small manufacturing",
-];
+const ticker = ["Orders", "Customers", "Suppliers", "Complaints", "Staff logins", "Delivery tracking", "SMS updates", "Invoices", "Reports", "Your own branding"];
 
 const steps = [
-  { t: "Free discovery call", d: "We map how your orders, deliveries and production run today." },
-  { t: "Clear proposal", d: "The systems you need, your own stages, a timeline and a fixed price." },
-  { t: "Build and set up", d: "Your branding, staff logins, courier and SMS gateway connected." },
-  { t: "Train and go live", d: "One training session, a short guide, and two weeks of adjustments." },
+  { t: "Say hello", d: "Message us on WhatsApp or fill in the form. Tell us what you sell and how orders come in." },
+  { t: "Free demo on a video call", d: "We show you a real working system on Google Meet or Zoom, and answer every question." },
+  { t: "We set it up for you", d: "Your products, your order steps, your staff and your logo. You don't need any tech skills." },
+  { t: "Go live with support", d: "We train your team and stay a WhatsApp message away whenever you need help." },
 ];
 
 export default function Home() {
   const packages = usePackages();
   return (
     <>
-      {/* Hero */}
-      <section className="hero-diagonal-bg relative overflow-hidden">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center md:py-20">
-          <h1 className="animate-fade-up font-display text-4xl leading-tight font-extrabold tracking-tight text-ink md:text-6xl">
-            The best <span className="bg-gradient-to-r from-brand-700 via-brand-500 to-accent bg-clip-text text-transparent">operations system</span> for your business
-          </h1>
-          <p className="animate-fade-up mx-auto mt-5 max-w-xl text-lg text-slate-600 [animation-delay:120ms]">
-            Orders, delivery tracking, SMS and production, built around how you already work —{" "}
-            <span className="underline decoration-brand-300 decoration-2 underline-offset-2">without hiring an in-house dev team</span>.
-          </p>
-
-          <div className="animate-fade-up mt-8 flex flex-wrap justify-center gap-2 [animation-delay:220ms]">
-            {packages.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/systems#${p.slug}`}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700 hover:shadow-md active:translate-y-0"
-              >
-                <SystemIcon slug={p.slug} className="h-6 w-6" />
-                {p.name}
-              </Link>
-            ))}
-          </div>
-
-          <form action="/contact" method="get" className="card animate-fade-up mx-auto mt-6 max-w-2xl p-5 text-left shadow-xl shadow-brand-900/5 [animation-delay:320ms] focus-within:shadow-brand-900/10">
-            <label htmlFor="hero-message" className="sr-only">Tell us about your business</label>
-            <textarea
-              id="hero-message"
-              name="message"
-              rows={2}
-              placeholder="Tell us how orders come in today, and what's slowing you down..."
-              className="w-full resize-none border-0 text-base text-ink placeholder:text-slate-400 focus:outline-none"
-            />
-            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-              <span className="text-xs text-slate-400">We reply within one working day with a free proposal</span>
-              <button type="submit" className="btn-primary px-5 py-2.5">Get a quotation →</button>
+      {/* ── Hero ── */}
+      <section className="relative overflow-hidden pt-16">
+        <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
+        <div className="grid-fade" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-24 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-32">
+          <div>
+            <p lang="si" className="font-si animate-fade-up inline-flex items-center gap-2 rounded-2xl border border-teal/30 bg-teal/10 px-4 py-1.5 text-sm font-semibold text-teal sm:rounded-full">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+              ඔයාගේ ව්‍යාපාරයට තවම Order System එකක් නැද්ද?
+            </p>
+            <h1 className="animate-fade-up mt-6 font-brand text-[2.6rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-white [animation-delay:100ms] sm:text-6xl lg:text-[3.7rem]">
+              Your whole business, <span className="text-flow">flowing in one place.</span>
+            </h1>
+            <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-mist [animation-delay:200ms]">
+              Orders, customers, suppliers, complaints and staff in one simple system. Built in Sri Lanka for product
+              businesses that have outgrown notebooks, Excel sheets and WhatsApp groups.
+            </p>
+            <div className="animate-fade-up mt-9 flex flex-wrap gap-3 [animation-delay:300ms]">
+              <Link href="/contact" className="btn-glow"><Icon name="video" />Book a free demo call</Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="btn-ghost"><Icon name="whatsapp" className="h-5 w-5 text-[#25d366]" />WhatsApp {COMPANY.phoneDisplay.replace("+94 ", "0")}</a>
             </div>
-          </form>
-
-          <div className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-2 text-sm [animation-delay:420ms]">
-            <span className="text-slate-500">Try it</span>
-            {tryChips.map(([label, interest]) => (
-              <Link
-                key={label}
-                href={`/contact?interest=${encodeURIComponent(interest)}`}
-                className="rounded-full bg-slate-100 px-3.5 py-1.5 font-medium text-slate-600 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700"
-              >
-                {label}
-              </Link>
-            ))}
+            <ul className="animate-fade-up mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mist [animation-delay:400ms]">
+              <li className="flex items-center gap-2"><Icon name="flag" className="h-4 w-4 text-teal" />Made in Sri Lanka</li>
+              <li className="flex items-center gap-2"><Icon name="video" className="h-4 w-4 text-teal" />Free demo on a video call</li>
+              <li className="flex items-center gap-2"><Icon name="clock" className="h-4 w-4 text-teal" />Open every day</li>
+            </ul>
+          </div>
+          <div className="animate-fade-up [animation-delay:350ms]">
+            <LiveBoard />
           </div>
         </div>
 
-        <div className="border-t border-slate-100 bg-white/60 py-8">
-          <p className="text-center text-sm font-medium text-slate-500">Built for businesses like these</p>
-          <div className="mx-auto mt-4 flex max-w-5xl flex-wrap justify-center gap-3 px-4">
-            {industries.map((tag) => (
-              <span key={tag} className="rounded-full bg-brand-50 px-4 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-100 transition duration-200 hover:-translate-y-0.5 hover:shadow-sm">
-                {tag}
+        {/* Ticker */}
+        <div className="marquee relative border-y border-white/10 bg-white/[0.02] py-4" aria-label="What's included">
+          <div className="marquee-track gap-10 pr-10">
+            {[...ticker, ...ticker].map((t, i) => (
+              <span key={i} className="flex items-center gap-10 text-sm font-semibold whitespace-nowrap text-mist/80" aria-hidden={i >= ticker.length}>
+                {t}<Icon name="sparkle" className="h-3.5 w-3.5 text-teal/70" />
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Scroll-in dashboard + automatic SMS */}
-      <ScrollHero />
-
-      {/* Mobile mockups */}
-      <section className="mx-auto max-w-6xl px-4 pb-16">
+      {/* ── Before / after ── */}
+      <section className="relative mx-auto max-w-6xl px-5 py-24 md:py-28">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold text-brand-700">On your customers&rsquo; phones</p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">They always know where their order is</h2>
-          <p className="mt-3 text-slate-600">No app to install. Every update and tracking link lands as a plain text message.</p>
+          <h2 className="font-brand text-3xl font-bold tracking-tight text-white md:text-[2.6rem] md:leading-tight">Sound familiar?</h2>
+          <p className="mt-4 text-lg text-mist">Most growing businesses run on chats, calls and memory. Flip the switch to see the difference.</p>
         </Reveal>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-10 md:gap-16">
-          <Reveal className="transition-transform duration-500 hover:-translate-y-1">
-            <PhoneMockup className="md:-rotate-3">
-              <PhoneScreenSms />
-            </PhoneMockup>
-          </Reveal>
-          <Reveal delay={120} className="transition-transform duration-500 hover:-translate-y-1">
-            <PhoneMockup className="md:rotate-3">
-              <PhoneScreenTracking />
-            </PhoneMockup>
-          </Reveal>
-        </div>
+        <Reveal delay={100} className="mt-10">
+          <BeforeAfter />
+        </Reveal>
       </section>
 
-      {/* Problems */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold tracking-tight">What we do</h2>
-          <p className="mt-3 max-w-2xl text-slate-600">
-            Four systems, each proven in daily production use. Take one, or combine them into a complete operations
-            platform with your logo and your workflow.
-          </p>
-        </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {packages.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 80}>
-              <Link href={`/systems#${p.slug}`} className="card hover-lift group block p-6 hover:border-brand-200">
-                <SystemIcon slug={p.slug} />
-                <h3 className="mt-4 text-lg font-bold group-hover:text-brand-700">{p.name}</h3>
-                <p className="mt-1 text-slate-600">{p.tagline}</p>
-                <p className="mt-4 text-sm text-slate-500"><span className="font-semibold text-slate-700">Solves:</span> {p.solves}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* What running on Ceyflow looks like */}
-      <section className="bg-slate-50">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-5">
-          <Reveal className="md:col-span-2">
-            <p className="text-sm font-semibold text-brand-700">Built from real operations</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">Proven in daily use, not just on paper</h2>
-            <p className="mt-4 text-slate-600">
-              Every feature we sell has already run a real business day to day: every order on one board, live courier
-              tracking for customers, automatic SMS updates, and batch production with QC and GMP checklists.
+      {/* ── Everything in one place ── */}
+      <section className="relative overflow-hidden border-t border-white/5 bg-gradient-to-b from-navy to-night py-24 md:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal className="max-w-2xl">
+            <h2 className="font-brand text-3xl font-bold tracking-tight text-white md:text-[2.6rem] md:leading-tight">Five parts of your business. One login.</h2>
+            <p className="mt-4 text-lg text-mist">
+              Everything your team does in a day, in a system that opens on a phone or a computer. No app to install.
             </p>
           </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 md:col-span-3">
-            {[
-              ["Orders", "One board from received to delivered, with printable invoices and labels."],
-              ["Tracking", "Customers check live courier status on your own site."],
-              ["SMS", "A text goes out automatically when the parcel is picked up."],
-              ["Production", "Batches planned from recipes and signed off at every QC step."],
-            ].map(([t, d], i) => (
-              <Reveal key={t} delay={i * 70}>
-                <div className="card hover-lift p-5">
-                  <p className="font-semibold">{t}</p>
-                  <p className="mt-1 text-sm text-slate-600">{d}</p>
-                </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {parts.map((p, i) => (
+              <Reveal key={p.t} delay={i * 70} className={p.wide ? "md:col-span-2" : ""}>
+                <Spotlight className="h-full p-7">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-electric/25 to-teal/20 text-teal ring-1 ring-white/10">
+                    <Icon name={p.icon} className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-5 font-brand text-xl font-bold text-white">{p.t}</h3>
+                  <p className="mt-2 max-w-md leading-relaxed text-mist">{p.d}</p>
+                </Spotlight>
               </Reveal>
             ))}
+            <Reveal delay={350} className="md:col-span-3">
+              <Link href="/systems" className="group flex h-full flex-col justify-between gap-4 rounded-2xl md:flex-row md:items-center bg-gradient-to-br from-electric to-teal p-7 text-night transition duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-teal/20">
+                <p className="font-brand text-xl font-bold">Plus delivery tracking, SMS and production, when you need them.</p>
+                <span className="inline-flex flex-none items-center gap-2 rounded-full bg-night/10 px-4 py-2 text-sm font-bold">See all systems <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold tracking-tight">How we work with you</h2>
+      {/* ── First client ── */}
+      <section className="mx-auto max-w-6xl px-5 py-24 md:py-28">
+        <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#0f2550] via-[#0b1c40] to-[#0a2a3f] p-8 md:p-14">
+          <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-teal/20 blur-3xl" aria-hidden="true" />
+          <div className="relative grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
+            <div>
+              <p className="text-sm font-semibold text-teal">Our first client</p>
+              <h2 className="mt-3 font-brand text-3xl font-bold tracking-tight text-white md:text-4xl">
+                Audrey Care runs every day on <span className="text-teal">audreyops</span>.
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-mist">
+                We built audreyops for Audrey Care, a Sri Lankan personal care brand. Their team now takes orders,
+                looks up customers, handles complaints and works with suppliers from one place, every day.
+              </p>
+              <p className="mt-4 text-mist">Your system starts from the same base, shaped around your products and the way you work.</p>
+              <Link href="/contact" className="btn-glow mt-8">See it on a free video call</Link>
+            </div>
+            <ul className="grid gap-3">
+              {["Orders from WhatsApp and Facebook on one board", "Customer history in one click", "Complaints followed up until solved", "Staff logins for each person"].map((t) => (
+                <li key={t} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-white transition duration-300 hover:translate-x-1 hover:border-teal/30">
+                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-teal/15 text-teal"><Icon name="check" className="h-4 w-4" /></span>
+                  <span className="text-[15px]">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
-        <ol className="mt-10 grid gap-6 md:grid-cols-4">
-          {steps.map((s, i) => (
-            <Reveal key={s.t} as="li" delay={i * 90}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white transition-transform duration-300 hover:scale-110">{i + 1}</span>
-              <p className="mt-3 font-semibold">{s.t}</p>
-              <p className="mt-1 text-sm text-slate-600">{s.d}</p>
-            </Reveal>
-          ))}
-        </ol>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-6xl px-4 pb-20">
-        <Reveal className="rounded-2xl bg-brand-700 px-8 py-12 text-center text-white md:px-16">
-          <h2 className="font-display text-3xl font-bold tracking-tight">Ready to stop chasing orders?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-brand-100">Tell us how your business runs today and we will show you what Ceyflow would look like for you. The first call is free.</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="btn bg-white px-5 py-3 text-base text-brand-800 hover:bg-brand-50">Book a free call</Link>
-            <Link href="/pricing" className="btn border border-white/40 px-5 py-3 text-base text-white hover:bg-white/10">View packages</Link>
+      {/* ── Systems from the catalogue ── */}
+      <section className="mx-auto max-w-6xl px-5 pb-24">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-brand text-3xl font-bold tracking-tight text-white md:text-[2.6rem]">Start with what you need</h2>
+            <p className="mt-3 max-w-xl text-lg text-mist">Take one system or combine them. We add more as you grow.</p>
           </div>
+          <Link href="/pricing" className="btn-ghost">See packages</Link>
+        </Reveal>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {packages.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 70}>
+              <Spotlight as={Link} href={`/systems#${p.slug}`} className="group block h-full p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="font-brand text-lg font-bold text-white">{p.name}</h3>
+                  <Icon name="arrow" className="mt-1 h-4 w-4 flex-none text-mist transition-all duration-300 group-hover:translate-x-1 group-hover:text-teal" />
+                </div>
+                <p className="mt-2 text-mist">{p.tagline}</p>
+              </Spotlight>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ── How it works ── */}
+      <section className="border-y border-white/5 bg-navy/60 py-24 md:py-28">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal className="max-w-2xl">
+            <h2 className="font-brand text-3xl font-bold tracking-tight text-white md:text-[2.6rem] md:leading-tight">From first message to go-live</h2>
+            <p className="mt-4 text-lg text-mist">Simple, friendly and in Sinhala or English. Most businesses are up and running in a few weeks.</p>
+          </Reveal>
+          <Reveal as="ol" className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+            <span className="draw-line absolute top-0 bottom-0 left-[19px] w-px bg-gradient-to-b from-teal to-electric/0 md:hidden" aria-hidden="true" />
+            <span className="draw-line-x absolute top-[19px] right-8 left-8 hidden h-px bg-gradient-to-r from-teal via-sky to-electric md:block" aria-hidden="true" />
+            {steps.map((s, i) => (
+              <li key={s.t} className="relative pl-14 md:pl-0">
+                <span className="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full border border-teal/40 bg-night font-brand text-sm font-bold text-teal md:relative">
+                  {i + 1}
+                </span>
+                <p className="font-brand text-lg font-bold text-white md:mt-5">{s.t}</p>
+                <p className="mt-2 leading-relaxed text-mist">{s.d}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Call to action ── */}
+      <section className="relative overflow-hidden py-24 md:py-32">
+        <div className="aurora aurora-both opacity-70" aria-hidden="true"><span /><span /><span /></div>
+        <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
+          <p lang="si" className="font-si text-lg font-semibold text-teal">ඔයාගේ ව්‍යාපාරයට ගැලපෙන system එක අපි හදලා දෙන්නම්.</p>
+          <h2 className="mt-4 font-brand text-4xl font-extrabold tracking-tight text-white md:text-6xl">Let&rsquo;s get your orders flowing.</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-mist">
+            Book a free demo and we&rsquo;ll show you the system on a video call. No cost, no pressure.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link href="/contact" className="btn-glow"><Icon name="video" />Book a free demo call</Link>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="btn-ghost"><Icon name="whatsapp" className="h-5 w-5 text-[#25d366]" />Chat on WhatsApp</a>
+          </div>
+          <p className="mt-8 text-sm text-mist/80">{COMPANY.hours} · {COMPANY.phoneDisplay} · {COMPANY.email}</p>
         </Reveal>
       </section>
     </>

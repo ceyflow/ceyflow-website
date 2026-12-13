@@ -12,8 +12,18 @@
   --color-brand-900: #182b52;
   --color-accent: #49c8ef;
   --color-ink: #10182b;
+  /* Public site (dark navy + electric blue / teal) */
+  --color-night: #060f26;
+  --color-navy: #0a1834;
+  --color-deep: #102449;
+  --color-electric: #3d7bff;
+  --color-teal: #22d3c5;
+  --color-sky: #49c8ef;
+  --color-mist: #a9b8da;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sinhala: "Noto Sans Sinhala", "Iskoola Pota", "Inter", sans-serif;
 }
 
 html { -webkit-font-smoothing: antialiased; }
@@ -36,61 +46,6 @@ body { background: #ffffff; color: var(--color-ink); }
 .table th { @apply border-b border-slate-200 px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase; }
 .table td { @apply border-b border-slate-100 px-3 py-2.5 align-top; }
 
-.hero-diagonal-bg {
-  background-color: #ffffff;
-  background-image: linear-gradient(
-    135deg,
-    transparent 0%, transparent 49.5%,
-    var(--color-brand-100) 49.5%, var(--color-brand-100) 50.5%,
-    transparent 50.5%
-  );
-  background-size: 26px 26px;
-  animation: hero-drift 22s linear infinite;
-}
-@keyframes hero-drift {
-  from { background-position: 0 0; }
-  to { background-position: 26px 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-diagonal-bg { animation: none; }
-}
-
-.animate-sms-pop { animation: sms-pop 4s ease-in-out infinite; }
-@keyframes sms-pop {
-  0% { transform: translateY(-16px); opacity: 0; }
-  15% { transform: translateY(0); opacity: 1; }
-  85% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-16px); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-sms-pop { animation: none; opacity: 1; transform: none; }
-}
-
-/* Scroll-triggered reveal, paired with the <Reveal> component. */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.reveal-visible { opacity: 1; transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* One-shot entrance for above-the-fold content that mounts already in view. */
-.animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up { animation: none; }
-}
-
-/* Subtle lift for interactive cards and chips. */
-.hover-lift { @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-900/5; }
-
 @media print {
   .no-print { display: none !important; }
   body { background: white; }
@@ -98,3 +53,146 @@ body { background: #ffffff; color: var(--color-ink); }
   .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
   @page { margin: 10mm; }
 }
+
+/* ───────────────────────── Public site ─────────────────────────
+   Everything below is scoped to .site (the public pages' wrapper),
+   so the admin area keeps its light look. */
+
+.site {
+  background: var(--color-night);
+  color: #e8eeff;
+  min-height: 100vh;
+}
+.site ::selection { background: rgb(34 211 197 / 0.35); color: #fff; }
+.site :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 6px; }
+
+.site .card {
+  @apply rounded-2xl border border-white/10 bg-white/[0.035] backdrop-blur-sm;
+}
+.site .label { @apply mb-1.5 block text-xs font-semibold tracking-normal text-mist normal-case; }
+.site .input {
+  @apply rounded-xl border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[15px] text-white placeholder:text-mist/60 focus:border-teal focus:ring-4 focus:ring-teal/15;
+}
+.site select.input option { color: #0a1834; }
+.site .table th { @apply border-white/10 text-mist; }
+.site .table td { @apply border-white/5; }
+
+/* Buttons */
+.btn-glow {
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[15px] font-semibold text-night transition duration-300 active:scale-[0.97];
+  background: linear-gradient(110deg, var(--color-teal), var(--color-sky) 45%, var(--color-electric));
+  background-size: 200% 100%;
+  box-shadow: 0 10px 30px -10px rgb(34 211 197 / 0.55);
+}
+.btn-glow:hover { background-position: 100% 0; box-shadow: 0 14px 40px -10px rgb(61 123 255 / 0.7); transform: translateY(-2px); }
+.btn-glow::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+}
+.btn-glow:hover::after { transition: transform 0.8s ease; transform: translateX(120%); }
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-[15px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-teal/60 hover:bg-white/10 active:scale-[0.97];
+}
+
+/* Animated aurora behind the hero and CTA */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora span {
+  position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.55;
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) { width: 48vw; height: 48vw; left: -12vw; top: -18vw; background: #1f4fd6; }
+.aurora span:nth-child(2) { width: 36vw; height: 36vw; right: -8vw; top: 4vw; background: #0fb5aa; animation-duration: 22s; animation-delay: -6s; }
+.aurora span:nth-child(3) { width: 30vw; height: 30vw; left: 30vw; bottom: -20vw; background: #2a7fd8; opacity: 0.4; animation-duration: 26s; animation-delay: -12s; }
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, 3vw, 0) scale(1.12); }
+  100% { transform: translate3d(-3vw, 5vw, 0) scale(0.95); }
+}
+.grid-fade {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
+/* Moving gradient text, used once per page at most */
+.text-flow {
+  background: linear-gradient(90deg, var(--color-teal), var(--color-sky), #8fb2ff, var(--color-teal));
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: text-flow 8s linear infinite;
+}
+@keyframes text-flow { to { background-position: 300% 0; } }
+
+/* Cards that light up where the pointer is (see <Spotlight>) */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(34 211 197 / 0.16), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+.spotlight { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s; }
+.spotlight:hover { transform: translateY(-3px); border-color: rgb(34 211 197 / 0.35); }
+
+/* Ticker */
+.marquee { mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Live board in the hero */
+.board-card { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s, box-shadow 0.5s; }
+.toast-in { animation: toast-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.float-slow { animation: float-slow 7s ease-in-out infinite; }
+@keyframes float-slow { 50% { transform: translateY(-10px); } }
+
+/* WhatsApp button ring */
+.ping-soft { animation: ping-soft 2.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ping-soft { 75%, 100% { transform: scale(1.7); opacity: 0; } }
+
+/* Scroll progress bar */
+.scroll-bar { transform-origin: 0 50%; }
+
+/* Steps line drawn as you scroll */
+.draw-line { transform-origin: top; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.font-si { font-family: var(--font-sinhala); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span, .text-flow, .marquee-track, .float-slow, .ping-soft, .toast-in { animation: none !important; }
+  .board-card, .draw-line, .spotlight, .btn-glow, .btn-ghost { transition: none !important; }
+  .btn-glow::after { display: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; justify-content: center; }
+}
+
+/* Scroll-triggered reveal, paired with the <Reveal> component. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-visible { opacity: 1; transform: none; }
+
+/* One-shot entrance for the first screen. */
+.animate-fade-up { animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-fade-up { animation: none; }
+}
+.draw-line { transform: scaleY(0); }
+.reveal-visible .draw-line { transform: scaleY(1); }
+@media (min-width: 768px) {
+  .draw-line-x { transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
+  .reveal-visible .draw-line-x { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) { .draw-line, .draw-line-x { transform: none !important; } }
+.aurora { mask-image: linear-gradient(to bottom, black 55%, transparent 100%); }
+.aurora-both { mask-image: linear-gradient(to bottom, transparent, black 25%, black 70%, transparent); }
