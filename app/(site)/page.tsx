@@ -35,9 +35,9 @@ export default function Home() {
         <div className="grid-fade" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-24 md:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-32">
           <div>
-            <p lang="si" className="font-si animate-fade-up inline-flex items-center gap-2 rounded-2xl border border-teal/30 bg-teal/10 px-4 py-1.5 text-sm font-semibold text-teal sm:rounded-full">
+            <p className="animate-fade-up inline-flex items-center gap-2 rounded-2xl border border-teal/30 bg-teal/10 px-4 py-1.5 text-sm font-semibold text-teal sm:rounded-full">
               <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-              ඔයාගේ ව්‍යාපාරයට තවම Order System එකක් නැද්ද?
+              Still no order system for your business?
             </p>
             <h1 className="animate-fade-up mt-6 font-brand text-[2.6rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-white [animation-delay:100ms] sm:text-6xl lg:text-[3.7rem]">
               Your whole business, <span className="text-flow">flowing in one place.</span>
@@ -173,7 +173,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="max-w-2xl">
             <h2 className="font-brand text-3xl font-bold tracking-tight text-white md:text-[2.6rem] md:leading-tight">From first message to go-live</h2>
-            <p className="mt-4 text-lg text-mist">Simple, friendly and in Sinhala or English. Most businesses are up and running in a few weeks.</p>
+            <p className="mt-4 text-lg text-mist">Simple and friendly, with no tech skills needed. Most businesses are up and running in a few weeks.</p>
           </Reveal>
           <Reveal as="ol" className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
             <span className="draw-line absolute top-0 bottom-0 left-[19px] w-px bg-gradient-to-b from-teal to-electric/0 md:hidden" aria-hidden="true" />
@@ -195,7 +195,7 @@ export default function Home() {
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="aurora aurora-both opacity-70" aria-hidden="true"><span /><span /><span /></div>
         <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
-          <p lang="si" className="font-si text-lg font-semibold text-teal">ඔයාගේ ව්‍යාපාරයට ගැලපෙන system එක අපි හදලා දෙන්නම්.</p>
+          <p className="text-lg font-semibold text-teal">We&rsquo;ll build the system that fits your business.</p>
           <h2 className="mt-4 font-brand text-4xl font-extrabold tracking-tight text-white md:text-6xl">Let&rsquo;s get your orders flowing.</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-mist">
             Book a free demo and we&rsquo;ll show you the system on a video call. No cost, no pressure.

@@ -27,7 +27,7 @@ export function ContactClient() {
       <div className="aurora opacity-50" aria-hidden="true"><span /><span /><span /></div>
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-24 md:pt-24 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <p lang="si" className="font-si animate-fade-up text-teal">නොමිලේ demo එකක් බලන්න කතා කරන්න.</p>
+          <p className="animate-fade-up font-semibold text-teal">Free, no pressure, on a video call.</p>
           <h1 className="animate-fade-up mt-3 font-brand text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-white md:text-6xl">Book your free demo</h1>
           <p className="animate-fade-up mt-5 text-lg leading-relaxed text-mist [animation-delay:100ms]">
             Tell us a little about your business. We&rsquo;ll set up a video call and show you a real working

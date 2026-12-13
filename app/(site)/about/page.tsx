@@ -9,7 +9,7 @@ export const metadata = { title: "About us" };
 const values = [
   { icon: "sparkle", t: "Simple first", d: "If your team can use WhatsApp, they can use Ceyflow. Clear screens, plain words, nothing extra." },
   { icon: "orders", t: "Your way of working", d: "Your products, your order steps, your staff and your logo. The system fits you, not the other way round." },
-  { icon: "flag", t: "Made in Sri Lanka", d: "We know COD, local couriers and how Sri Lankan businesses sell. Talk to us in Sinhala or English." },
+  { icon: "flag", t: "Made in Sri Lanka", d: "We know COD, local couriers and how Sri Lankan businesses sell. We are local and easy to talk to." },
   { icon: "whatsapp", t: "Easy to reach", d: "We're open every day. A WhatsApp message or a call is all it takes to get help." },
 ];
 
@@ -38,7 +38,7 @@ export default function About() {
             </p>
           </div>
           <div className="grid content-center gap-3">
-            {[["audreyops", "Our first client system, for Audrey Care"], ["Every day", "Used daily by a real team"], ["Sinhala + English", "Training and support in both"]].map(([k, v]) => (
+            {[["audreyops", "Our first client system, for Audrey Care"], ["Every day", "Used daily by a real team"], ["Open every day", "Help is a WhatsApp message away"]].map(([k, v]) => (
               <div key={k} className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4">
                 <p className="font-brand text-xl font-bold text-teal">{k}</p>
                 <p className="text-sm text-mist">{v}</p>
