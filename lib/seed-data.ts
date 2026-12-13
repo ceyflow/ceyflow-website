@@ -95,7 +95,7 @@ export const SEED_PACKAGES = [
 ];
 
 export const SEED_BUNDLES = [
-  { name: "Starter", includes: "Order Management + SMS Automation", description: "Get every order organised and keep customers informed automatically.", highlight: false },
-  { name: "Growth", includes: "Starter + Delivery Tracking", description: "Cut status calls with live courier tracking on your own website.", highlight: true },
-  { name: "Full Operations", includes: "All four systems", description: "Orders, delivery, SMS and production in one place — a complete operations platform.", highlight: false },
+  { name: "Starter", includes: "The essentials to get organised", description: "Orders board, new-order window, customers, items and staff logins.", highlight: false },
+  { name: "Growth", includes: "Everything in Starter, plus", description: "Suppliers and stock, complaints, courier tracking, automatic SMS and staff roles.", highlight: true },
+  { name: "Full Operations", includes: "Everything in Growth, plus", description: "Production and inventory for makers, reports, priority support and monthly improvements.", highlight: false },
 ];

@@ -5,6 +5,7 @@ import { shortMoney } from "../../../lib/format";
 import { Reveal } from "../../../components/Reveal";
 import { PageHero } from "../../../components/PageHero";
 import { Icon } from "../../../components/Icon";
+import { BUNDLE_DETAILS } from "../../../lib/bundleDetails";
 
 function quoteHref(interest: string) {
   return `/contact?interest=${encodeURIComponent(interest)}`;
@@ -59,8 +60,18 @@ export function PricingClient() {
                   <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Most popular</span>
                 ) : null}
                 <h2 className="font-brand text-2xl font-semibold text-navy">{b.name}</h2>
-                <p className="mt-1 text-sm font-semibold text-primary">{b.includes}</p>
-                <p className="mt-3 text-muted">{b.description}</p>
+                <p className="mt-3 text-muted">{BUNDLE_DETAILS[b.name]?.description ?? b.description}</p>
+                <p className="mt-5 text-sm font-semibold text-primary">{BUNDLE_DETAILS[b.name]?.includes ?? b.includes}</p>
+                {BUNDLE_DETAILS[b.name] && (
+                  <ul className="mt-3 space-y-2.5">
+                    {BUNDLE_DETAILS[b.name].features.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-[15px] text-navy">
+                        <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-ice text-primary"><Icon name="check" className="h-3 w-3" /></span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <BundlePrice setup={b.setup_fee} monthly={b.monthly_fee} cur={cur} interest={`${b.name} bundle`} />
                 <div className="mt-auto pt-7">
                   <Link href={quoteHref(`${b.name} bundle`)} className={`${b.highlight ? "btn-blue" : "btn-light"} w-full`}>
@@ -75,6 +86,7 @@ export function PricingClient() {
 
       <Reveal as="section" className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="font-brand text-2xl font-semibold tracking-tight text-navy md:text-3xl">Or pick single systems</h2>
+        <p className="mt-2 text-muted">Need just one part? Each system can also be set up on its own or added later.</p>
         <div className="mt-6 space-y-3">
           {packages.map((p) => (
             <div key={p.id} className="card spotlight flex flex-col gap-3 p-5 md:flex-row md:items-center md:gap-6">
