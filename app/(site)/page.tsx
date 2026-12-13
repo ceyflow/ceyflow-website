@@ -9,8 +9,12 @@ import { Solutions } from "../../components/Solutions";
 import { ScreensCarousel } from "../../components/ScreensCarousel";
 import { Spotlight } from "../../components/Spotlight";
 import { Icon } from "../../components/Icon";
+import { RotatingWords } from "../../components/RotatingWords";
+import { Reviews } from "../../components/Reviews";
+import { REVIEWS } from "../../lib/reviews";
 
-const businesses = ["Cosmetics and personal care", "Food and bakery", "Clothing and fashion", "Online shops", "Wholesale", "Herbal products", "Home and cleaning products", "Small factories"];
+const businesses = ["Hotel bookings", "Spas and salons", "Hotel supplies companies", "Online sellers", "Shops and wholesalers", "Makers and small factories", "Cosmetics and personal care", "Food and bakery", "Clothing and fashion", "Herbal products"];
+const rotating = ["hotel bookings", "spas", "hotel supplies companies", "online sellers", "shops and wholesalers", "makers and small factories"];
 
 const steps = [
   { t: "Say hello", d: "Message us on WhatsApp or fill in the form. Tell us what you sell and how orders come in." },
@@ -42,7 +46,7 @@ export default function Home() {
             Run your whole business from one simple system
           </h1>
           <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted [animation-delay:160ms]">
-            Orders, customers, suppliers, complaints and staff in one place. Made in Sri Lanka for product businesses
+            Orders, customers, suppliers, complaints and staff in one place. Made in Sri Lanka for businesses
             that have outgrown notebooks, Excel sheets and WhatsApp groups.
           </p>
           <div className="animate-fade-up mt-9 flex flex-wrap justify-center gap-3 [animation-delay:240ms]">
@@ -63,8 +67,8 @@ export default function Home() {
         <div className="pointer-events-none relative -mt-24 h-40 bg-gradient-to-b from-transparent via-white/90 to-white" aria-hidden="true" />
 
         {/* Business types */}
-        <div className="relative pb-6">
-          <p className="text-center text-sm font-medium text-muted">Made for Sri Lankan product businesses like these</p>
+        <div className="relative bg-white pt-2 pb-6">
+          <p className="px-5 text-center font-brand text-xl font-semibold tracking-tight text-navy sm:text-[1.7rem]">Made for Sri Lankan businesses like <RotatingWords words={rotating} /></p>
           <div className="marquee mt-5">
             <div className="marquee-track gap-3 pr-3">
               {[...businesses, ...businesses].map((b, i) => (
@@ -127,6 +131,16 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+
+      {/* ── Reviews (shown only when real reviews are added in lib/reviews.ts) ── */}
+      {REVIEWS.length > 0 && (
+        <section className="overflow-hidden pb-24 md:pb-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <SectionHead badge="Reviews" title="What our clients say" />
+          </div>
+          <Reveal delay={100} className="mt-8"><Reviews reviews={REVIEWS} /></Reveal>
+        </section>
+      )}
 
       {/* ── Systems ── */}
       <section className="mx-auto max-w-6xl px-5 pb-24 md:pb-28">
