@@ -61,17 +61,6 @@ variables → Actions): `NEXT_PUBLIC_SUPABASE_URL` and
 - `components/admin/DocumentForm.tsx` / `DocumentView.tsx` — the quotation/invoice
   editor and the printable view (also used for invoices' payment tracking)
 
-## Product demo (/showcase)
+## Product demo
 
-The live demo is the real Ceyflow base system (the private `ceyflow-core` repo) running on sample
-data in the browser. Only its built files are copied into `public/showcase`; the source stays private.
-To refresh it after changing ceyflow-core:
-
-```bash
-./scripts/update-showcase.sh ../ceyflow-core
-```
-
-The live site is at `ceyflow.github.io/ceyflow-website`, so run it as
-`SITE_BASE=/ceyflow-website ./scripts/update-showcase.sh ../ceyflow-core` so the demo's links match
-(use `SITE_BASE=` with nothing after it once the site moves to its own domain). The customer tracking page at
-`/showcase/track` is still part of this repo.
+There is no public demo on this website. Demos are shown only on video calls.
